@@ -204,6 +204,7 @@
   var PROJECTS = [
     { name: "Rowdy Hop - Stable to Stage", genre: "Country-Crossover", artist: "Rowdy Hop" },
     { name: "Upcoming Rowdy Hop Songs", genre: "Country-Crossover", artist: "Rowdy Hop" },
+    { name: "Champions", genre: "Compilation" },
     { name: "Southern Heart", genre: "Southern Rock / Pop" },
     { name: "Saturn Dash", genre: "Sexy Space Pop R&B" },
     { name: "Damn We Dope", genre: "Hip-Hop / Experimental" },
@@ -217,6 +218,7 @@
   // Add every track here as: { title: "Song Title", project: "Section Name", file: "Folder/Song Title.mp3" }
   // `project` is the visible section. `file` is the storage path and can stay in its original folder.
   // Optional `artist` shows a credit under the title. If it is omitted, a project-level `artist` is used.
+  // Optional `src` is a full audio URL. Otherwise `file` is appended to the catalog base URL.
   // Optional `tags` (string) and `moods` (array) can be omitted. Missing values are skipped in the
   // row and in the mood filter, so nothing renders as "undefined" or an empty separator.
   var TRACKS = [
@@ -251,6 +253,19 @@
     { title: "Low", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/Low.mp3" },
     { title: "Loyal2DaSwamp", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/Loyal2DaSwamp.mp3" },
     { title: "Sunshine State", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/Sunshine State.mp3" },
+    // Champions. Audio matches the Rowdy Hop start list. `file` is reused when it is the same recording.
+    { title: "Get the Gold", project: "Champions", artist: "Rowdy Hop", file: "Rowdy Hop/LANDR-get the gold-Open-High.mp3" },
+    { title: "Gold", project: "Champions", artist: "Kasey Yale", src: "https://pub-bc63868b8d8c4178a90a7892e4f5b14f.r2.dev/2-Kasey%20Yale%20-%20Gold.mp3" },
+    { title: "Warrior", project: "Champions", artist: "Ananda Lewis", src: "https://pub-bc63868b8d8c4178a90a7892e4f5b14f.r2.dev/4-Ananda%20Lewis%20-%20Warrior.wav" },
+    { title: "Lost My Mind In California", project: "Champions", artist: "Katrina Young (Olympic Diver)", src: "https://pub-bc63868b8d8c4178a90a7892e4f5b14f.r2.dev/Lost%20My%20Mind%20In%20California.mp3" },
+    { title: "The Gold Is Mine", project: "Champions", artist: "Rowdy Hop", file: "Rowdy Hop/LANDR-the gold is mine-Open-High.mp3" },
+    { title: "Saddle Up", project: "Champions", artist: "Rowdy Hop", file: "Rowdy Hop/01-Saddle-Up.mp3" },
+    { title: "All Roads End Here", project: "Champions", artist: "Mark A.M. (ft. Rowdy Hop)", file: "Rowdy Hop/LANDR-all roads end here-Open-High.wav" },
+    { title: "Share My Love", project: "Champions", artist: "Disco Baby", file: "Unreleased Songs/Disco Baby - Share My Love.mp3" },
+    { title: "Steppin'", project: "Champions", artist: "Damn We Dope", src: "https://pub-bc63868b8d8c4178a90a7892e4f5b14f.r2.dev/7-Damn%20We%20Dope%20-%20Steppin%27.wav" },
+    { title: "Ape Shit", project: "Champions", artist: "Damn We Dope", src: "https://pub-bc63868b8d8c4178a90a7892e4f5b14f.r2.dev/8-Damn%20We%20Dope%20-%20Ape%20Shit.wav" },
+    { title: "Take Action", project: "Champions", artist: "Rowdy Hop (ft. VZ)", file: "Rowdy Hop/take action.mp3" },
+    { title: "Winner's Circle", project: "Champions", artist: "Rowdy Hop (ft. Audiocase)", file: "Rowdy Hop/09-Winner's-Circle.mp3" },
     // Damn We Dope
     { title: "The Arrival", project: "Damn We Dope", file: "Damn We Dope/01-The Arrival.mp3", tags: "arrival beginning entrance", moods: ["Ambition", "Confidence"] },
     { title: "Up We Go", project: "Damn We Dope", file: "Damn We Dope/02-Up We Go.mp3", tags: "rise ambition motivation hustle", moods: ["Ambition", "Confidence", "Party"] },
@@ -397,6 +412,7 @@
     "Electronic / Experimental": "⚡",
     "Underscores & Beats": "🎬",
     "Uncategorized": "🎲",
+    "Compilation": "🏅",
     "TBD": "🎲"
   };
   function genreEmoji(g){ return GENRE_EMOJI[g] || "🔥"; }
@@ -421,6 +437,7 @@
   }
   var expandedState = {};
   function trackSrc(t){
+    if (t.src) return t.src;
     return BASE_URL + t.file.split('/').map(encodeURIComponent).join('/');
   }
   function esc(s){
