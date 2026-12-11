@@ -182,7 +182,7 @@
 
 <div class="miniplayer" id="miniplayer">
   <div class="mp-inner">
-    <div class="mp-meta"><div class="t" id="mpTitle">&mdash;</div><div class="g" id="mpGenre">&mdash;</div></div>
+    <div class="mp-meta"><div class="t" id="mpTitle">-</div><div class="g" id="mpGenre">-</div></div>
     <button class="mp-toggle" id="mpToggle"><span class="ico-play" id="mpIcon"></span></button>
     <div class="mp-bar" id="mpBar"><div class="mp-bar-fill" id="mpBarFill"></div></div>
     <button class="mp-close" id="mpClose">&times;</button>
@@ -199,51 +199,58 @@
   // exactly as they appear in the bucket -- spaces/apostrophes are encoded automatically.
   var BASE_URL = "https://pub-58562022c63b4521b6230a13fc1df2de.r2.dev/";
 
-  // Projects = the folders in the bucket, each tagged with its genre.
+  // Projects = catalog sections, each tagged with its genre.
+  // Rowdy Hop audio stays in the "Rowdy Hop/" folder. The section label is separate from that path.
   var PROJECTS = [
-    { name: "Rowdy Hop",      genre: "Country-Crossover" },
+    { name: "Rowdy Hop - Stable to Stage", genre: "Country-Crossover", artist: "Rowdy Hop" },
+    { name: "Upcoming Rowdy Hop Songs", genre: "Country-Crossover", artist: "Rowdy Hop" },
     { name: "Southern Heart", genre: "Southern Rock / Pop" },
-    { name: "Saturn Dash",    genre: "Sexy Space Pop R&B" },
-    { name: "Damn We Dope",   genre: "Hip-Hop / Experimental" },
-    { name: "The Dirty South",genre: "Southern Soul & Rock" },
+    { name: "Saturn Dash", genre: "Sexy Space Pop R&B" },
+    { name: "Damn We Dope", genre: "Hip-Hop / Experimental" },
+    { name: "The Dirty South", genre: "Southern Soul & Rock" },
     { name: "Say Don't Play", genre: "Pop / Rock" },
     { name: "The Scared Crows", genre: "Rock" },
-    { name: "Tyler Forrest",  genre: "Southern Rock / Pop" },
-    { name: "Unreleased Songs", genre: "Uncategorized" }
+    { name: "Tyler Forrest", genre: "Southern Rock / Pop" },
+    { name: "Uncategorized Songs", genre: "Uncategorized" }
   ];
 
-  // Add every track here as: { title: "Song Title", project: "Rowdy Hop", file: "Rowdy Hop/Song Title.mp3" }
-  // Optional `artist` field shows a small credit line under the title (used for multi-artist folders).
-  // Optional `tags` field is a string of theme/mood keywords (inferred from the title) so search can
-  // surface songs by vibe, not just literal title matches -- e.g. searching "love" finds "Seducted".
+  // Add every track here as: { title: "Song Title", project: "Section Name", file: "Folder/Song Title.mp3" }
+  // `project` is the visible section. `file` is the storage path and can stay in its original folder.
+  // Optional `artist` shows a credit under the title. If it is omitted, a project-level `artist` is used.
+  // Optional `tags` (string) and `moods` (array) can be omitted. Missing values are skipped in the
+  // row and in the mood filter, so nothing renders as "undefined" or an empty separator.
   var TRACKS = [
-    // Rowdy Hop
-    { title: "Saddle Up", project: "Rowdy Hop", file: "Rowdy Hop/01-Saddle-Up.mp3", tags: "adventure country ride", moods: ["Confidence", "Party", "Ambition"] },
-    { title: "Barn to the Boulevard", project: "Rowdy Hop", file: "Rowdy Hop/02-Barn-to-the-Boulevard.mp3", tags: "country city journey", moods: ["Freedom", "Ambition", "Confidence"] },
-    { title: "Get Rowdy, Get Low", project: "Rowdy Hop", file: "Rowdy Hop/03-Get-Rowdy-Get-Low.mp3", tags: "party dance wild", moods: ["Party", "Joy"] },
-    { title: "Fixing Myself", project: "Rowdy Hop", file: "Rowdy Hop/04-Fixing-Myself.mp3", tags: "healing growth self improvement", moods: ["Reflective", "Ambition", "Chill"] },
-    { title: "#1 Champion", project: "Rowdy Hop", file: "Rowdy Hop/05-#1-Champion.mp3", tags: "winning confidence pride victory", moods: ["Confidence", "Ambition"] },
-    { title: "Rowdy", project: "Rowdy Hop", file: "Rowdy Hop/06-Rowdy.mp3", tags: "party wild energy", moods: ["Party", "Confidence", "Freedom"] },
-    { title: "Ready to Run", project: "Rowdy Hop", file: "Rowdy Hop/07-Ready-to-Run.mp3", tags: "freedom escape adventure", moods: ["Freedom", "Ambition", "Confidence"] },
-    { title: "Wild Horse", project: "Rowdy Hop", file: "Rowdy Hop/08-Wild-Horse.mp3", tags: "freedom wild untamed", moods: ["Freedom", "Confidence"] },
-    { title: "Winner's Circle", project: "Rowdy Hop", file: "Rowdy Hop/09-Winner's-Circle.mp3", tags: "winning pride success", moods: ["Confidence", "Ambition", "Party"] },
-    { title: "Zero Bucks Given", project: "Rowdy Hop", file: "Rowdy Hop/10-Zero-Bucks-Given.mp3", tags: "confidence carefree attitude", moods: ["Reflective", "Confidence", "Joy"] },
-    { title: "Hometown", project: "Rowdy Hop", file: "Rowdy Hop/Hometown.mp3", tags: "nostalgia home roots", moods: ["Love", "Nostalgia", "Reflective"] },
-    { title: "Country Mess Express", project: "Rowdy Hop", file: "Rowdy Hop/LANDR-Country Mess Express-Open-High.wav", tags: "country chaos party", moods: ["Party", "Joy", "Ambition"] },
-    { title: "All Roads End Here", project: "Rowdy Hop", file: "Rowdy Hop/LANDR-all roads end here-Open-High.wav", tags: "journey destiny ending", moods: ["Reflective", "Confidence", "Ambition"] },
-    { title: "Don't Mess with Texas", project: "Rowdy Hop", file: "Rowdy Hop/LANDR-don't mess with texas-Open-High.mp3", tags: "pride attitude home state", moods: ["Confidence", "Party"] },
-    { title: "Get the Gold", project: "Rowdy Hop", file: "Rowdy Hop/LANDR-get the gold-Open-High.mp3", tags: "ambition success wealth money", moods: ["Ambition", "Confidence", "Party"] },
-    { title: "The Gold Is Mine", project: "Rowdy Hop", file: "Rowdy Hop/LANDR-the gold is mine-Open-High.mp3", tags: "ambition success pride money", moods: ["Ambition", "Confidence", "Party"] },
-    { title: "Coffee Sips", project: "Rowdy Hop", file: "Rowdy Hop/coffee sips.mp3", tags: "morning chill relax", moods: ["Chill", "Reflective", "Love"] },
-    { title: "Country Style", project: "Rowdy Hop", file: "Rowdy Hop/country style.mp3", tags: "country lifestyle pride", moods: ["Confidence", "Party"] },
-    { title: "Fell in Love at the Festival", project: "Rowdy Hop", file: "Rowdy Hop/fell in love at the festival.mp3", tags: "love romance festival summer", moods: ["Love", "Joy", "Nostalgia"] },
-    { title: "Rowdy Syndrome", project: "Rowdy Hop", file: "Rowdy Hop/rowdy syndrome.wav", tags: "party wild energy", moods: ["Party", "Dark & Edgy"] },
-    { title: "Take Action", project: "Rowdy Hop", file: "Rowdy Hop/take action.mp3", tags: "motivation empowerment call to action", moods: ["Ambition", "Confidence", "Party"] },
-    { title: "Frog Legs", project: "Rowdy Hop", file: "Rowdy Hop/Frog Legs.mp3" },
-    { title: "Rowdy Girl", project: "Rowdy Hop", file: "Rowdy Hop/Rowdy Girl.mp3" },
-    { title: "Last Call", project: "Rowdy Hop", file: "Rowdy Hop/Last Call.mp3" },
-    { title: "Down Girl", project: "Rowdy Hop", file: "Rowdy Hop/Down Girl.mp3" },
-    { title: "Kiss You Right Now", project: "Rowdy Hop", file: "Rowdy Hop/Kiss You Right Now.mp3" },
+    // Rowdy Hop - Stable to Stage
+    { title: "Saddle Up", project: "Rowdy Hop - Stable to Stage", file: "Rowdy Hop/01-Saddle-Up.mp3", tags: "adventure country ride", moods: ["Confidence", "Party", "Ambition"] },
+    { title: "Barn to the Boulevard", project: "Rowdy Hop - Stable to Stage", file: "Rowdy Hop/02-Barn-to-the-Boulevard.mp3", tags: "country city journey", moods: ["Freedom", "Ambition", "Confidence"] },
+    { title: "Get Rowdy, Get Low", project: "Rowdy Hop - Stable to Stage", file: "Rowdy Hop/03-Get-Rowdy-Get-Low.mp3", tags: "party dance wild", moods: ["Party", "Joy"] },
+    { title: "Fixing Myself", project: "Rowdy Hop - Stable to Stage", file: "Rowdy Hop/04-Fixing-Myself.mp3", tags: "healing growth self improvement", moods: ["Reflective", "Ambition", "Chill"] },
+    { title: "#1 Champion", project: "Rowdy Hop - Stable to Stage", file: "Rowdy Hop/05-#1-Champion.mp3", tags: "winning confidence pride victory", moods: ["Confidence", "Ambition"] },
+    { title: "Rowdy", project: "Rowdy Hop - Stable to Stage", file: "Rowdy Hop/06-Rowdy.mp3", tags: "party wild energy", moods: ["Party", "Confidence", "Freedom"] },
+    { title: "Ready to Run", project: "Rowdy Hop - Stable to Stage", file: "Rowdy Hop/07-Ready-to-Run.mp3", tags: "freedom escape adventure", moods: ["Freedom", "Ambition", "Confidence"] },
+    { title: "Wild Horse", project: "Rowdy Hop - Stable to Stage", file: "Rowdy Hop/08-Wild-Horse.mp3", tags: "freedom wild untamed", moods: ["Freedom", "Confidence"] },
+    { title: "Winner's Circle", project: "Rowdy Hop - Stable to Stage", file: "Rowdy Hop/09-Winner's-Circle.mp3", tags: "winning pride success", moods: ["Confidence", "Ambition", "Party"] },
+    { title: "Zero Bucks Given", project: "Rowdy Hop - Stable to Stage", file: "Rowdy Hop/10-Zero-Bucks-Given.mp3", tags: "confidence carefree attitude", moods: ["Reflective", "Confidence", "Joy"] },
+    // Upcoming Rowdy Hop Songs
+    { title: "Hometown", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/Hometown.mp3", tags: "nostalgia home roots", moods: ["Love", "Nostalgia", "Reflective"] },
+    { title: "Country Mess Express", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/LANDR-Country Mess Express-Open-High.wav", tags: "country chaos party", moods: ["Party", "Joy", "Ambition"] },
+    { title: "All Roads End Here", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/LANDR-all roads end here-Open-High.wav", tags: "journey destiny ending", moods: ["Reflective", "Confidence", "Ambition"] },
+    { title: "Don't Mess with Texas", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/LANDR-don't mess with texas-Open-High.mp3", tags: "pride attitude home state", moods: ["Confidence", "Party"] },
+    { title: "Get the Gold", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/LANDR-get the gold-Open-High.mp3", tags: "ambition success wealth money", moods: ["Ambition", "Confidence", "Party"] },
+    { title: "The Gold Is Mine", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/LANDR-the gold is mine-Open-High.mp3", tags: "ambition success pride money", moods: ["Ambition", "Confidence", "Party"] },
+    { title: "Coffee Sips", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/coffee sips.mp3", tags: "morning chill relax", moods: ["Chill", "Reflective", "Love"] },
+    { title: "Country Style", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/country style.mp3", tags: "country lifestyle pride", moods: ["Confidence", "Party"] },
+    { title: "Fell in Love at the Festival", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/fell in love at the festival.mp3", tags: "love romance festival summer", moods: ["Love", "Joy", "Nostalgia"] },
+    { title: "Rowdy Syndrome", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/rowdy syndrome.wav", tags: "party wild energy", moods: ["Party", "Dark & Edgy"] },
+    { title: "Take Action", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/take action.mp3", tags: "motivation empowerment call to action", moods: ["Ambition", "Confidence", "Party"] },
+    { title: "Frog Legs", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/Frog Legs.mp3" },
+    { title: "Rowdy Girl", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/Rowdy Girl.mp3" },
+    { title: "Last Call", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/Last Call.mp3" },
+    { title: "Down Girl", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/Down Girl.mp3" },
+    { title: "Kiss You Right Now", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/Kiss You Right Now.mp3" },
+    { title: "Low", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/Low.mp3" },
+    { title: "Loyal2DaSwamp", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/Loyal2DaSwamp.mp3" },
+    { title: "Sunshine State", project: "Upcoming Rowdy Hop Songs", file: "Rowdy Hop/Sunshine State.mp3" },
     // Damn We Dope
     { title: "The Arrival", project: "Damn We Dope", file: "Damn We Dope/01-The Arrival.mp3", tags: "arrival beginning entrance", moods: ["Ambition", "Confidence"] },
     { title: "Up We Go", project: "Damn We Dope", file: "Damn We Dope/02-Up We Go.mp3", tags: "rise ambition motivation hustle", moods: ["Ambition", "Confidence", "Party"] },
@@ -336,35 +343,48 @@
     { title: "Kind of Guy", project: "Southern Heart", file: "Southern Heart/Kind of Guy.mp3", tags: "identity confidence attitude", moods: ["Confidence", "Love", "Reflective"] },
     { title: "Live It Up", project: "Southern Heart", file: "Southern Heart/Live It Up.mp3", tags: "party freedom joy", moods: ["Party", "Joy", "Ambition"] },
     { title: "Oh Yeah", project: "Southern Heart", file: "Southern Heart/Oh Yeah.mp3", tags: "joy confidence celebration", moods: ["Confidence", "Party", "Dark & Edgy"] },
-    // Unreleased Songs
-    { title: "Alive (Piano)", project: "Unreleased Songs", file: "Unreleased Songs/Auto Ty - Alive (Piano).mp3", tags: "reflection life emotion", moods: ["Reflective", "Chill"] },
-    { title: "Alive", project: "Unreleased Songs", file: "Unreleased Songs/Auto Ty - Alive.mp3", tags: "life energy existence", moods: ["Joy", "Ambition"] },
-    { title: "Anyone Like You", project: "Unreleased Songs", file: "Unreleased Songs/Auto Ty - Anyone Like You.mp3", tags: "love longing uniqueness", moods: ["Love", "Reflective"] },
-    { title: "Share My Love", project: "Unreleased Songs", file: "Unreleased Songs/Disco Baby - Share My Love.mp3", tags: "love romance giving", moods: ["Love", "Joy"] },
-    { title: "Always Be My Baby", project: "Unreleased Songs", file: "Unreleased Songs/JamNation - Always Be My Baby.mp3", tags: "love devotion romance", moods: ["Love", "Joy"] },
-    { title: "Deadline", project: "Unreleased Songs", file: "Unreleased Songs/The Swings - Deadline.mp3", tags: "pressure urgency work", moods: ["Ambition", "Dark & Edgy"] },
-    { title: "Mystery", project: "Unreleased Songs", file: "Unreleased Songs/The Swings - Mystery.mp3", tags: "intrigue unknown suspense", moods: ["Dark & Edgy", "Reflective"] },
-    { title: "Make You Love Me", project: "Unreleased Songs", file: "Unreleased Songs/Ty and Cal - Make You Love Me.mp3", tags: "love desire persuasion", moods: ["Love", "Confidence"] },
-    { title: "Never Get You", project: "Unreleased Songs", file: "Unreleased Songs/Ty and Cal - Never Get You.mp3", tags: "longing rejection heartbreak love", moods: ["Heartbreak", "Love"] },
-    { title: "Color Blind", project: "Unreleased Songs", file: "Unreleased Songs/Tyler Forrest - Color Blind.mp3", tags: "love unity perception", moods: ["Love", "Reflective"] },
-    { title: "Damn Good Day", project: "Unreleased Songs", file: "Unreleased Songs/Tyler Forrest - Damn Good Day (2).mp3", tags: "joy gratitude positivity", moods: ["Joy", "Chill"] },
-    { title: "Fight For Your Freedom", project: "Unreleased Songs", file: "Unreleased Songs/Tyler Forrest - Fight For Your Freedom.mp3", tags: "freedom struggle empowerment", moods: ["Freedom", "Ambition"] },
-    { title: "Here I Am Again", project: "Unreleased Songs", file: "Unreleased Songs/Tyler Forrest - Here I Am Again.mp3", tags: "reflection return struggle", moods: ["Reflective", "Nostalgia"] },
-    { title: "Intoxicated Confessions", project: "Unreleased Songs", file: "Unreleased Songs/Tyler Forrest - Intoxicated Confessions.mp3", tags: "vulnerability love night", moods: ["Love", "Reflective"] },
-    { title: "Love Is In The Air", project: "Unreleased Songs", file: "Unreleased Songs/Tyler Forrest - Love Is In The Air.mp3", tags: "love romance joy", moods: ["Love", "Joy"] },
-    { title: "Merry Kissmas", project: "Unreleased Songs", file: "Unreleased Songs/Tyler Forrest - Merry Kissmas.mp3", tags: "holiday love celebration christmas", moods: ["Joy", "Love"] },
-    { title: "Never Loved Me", project: "Unreleased Songs", file: "Unreleased Songs/Tyler Forrest - Never Loved Me.mp3", tags: "heartbreak betrayal love", moods: ["Heartbreak", "Love"] },
-    { title: "Reach For The Stars", project: "Unreleased Songs", file: "Unreleased Songs/Tyler Forrest - Reach For The Stars.mp3", tags: "ambition dreams hope", moods: ["Ambition", "Joy"] },
-    { title: "So Into You", project: "Unreleased Songs", file: "Unreleased Songs/Tyler Forrest - So Into You.mp3", tags: "love desire romance", moods: ["Love", "Joy"] },
-    { title: "Summertime", project: "Unreleased Songs", file: "Unreleased Songs/Tyler Forrest - Summertime.mp3", tags: "summer nostalgia joy", moods: ["Joy", "Nostalgia"] },
-    { title: "Super Me", project: "Unreleased Songs", file: "Unreleased Songs/Tyler Forrest - Super Me.mp3", tags: "confidence empowerment identity", moods: ["Confidence", "Ambition"] },
-    { title: "The Way To Your Heart", project: "Unreleased Songs", file: "Unreleased Songs/Tyler Forrest - The Way To Your Heart.mp3", tags: "love romance devotion", moods: ["Love", "Joy"] },
-    { title: "Never See Me Cry", project: "Unreleased Songs", file: "Unreleased Songs/never see me cry.wav", tags: "gritty southern vulnerability hidden emotion", moods: ["Dark & Edgy", "Heartbreak", "Reflective"] },
+    // Uncategorized Songs
+    { title: "Alive (Piano)", project: "Uncategorized Songs", file: "Unreleased Songs/Auto Ty - Alive (Piano).mp3", tags: "reflection life emotion", moods: ["Reflective", "Chill"] },
+    { title: "Alive", project: "Uncategorized Songs", file: "Unreleased Songs/Auto Ty - Alive.mp3", tags: "life energy existence", moods: ["Joy", "Ambition"] },
+    { title: "Anyone Like You", project: "Uncategorized Songs", file: "Unreleased Songs/Auto Ty - Anyone Like You.mp3", tags: "love longing uniqueness", moods: ["Love", "Reflective"] },
+    { title: "Share My Love", project: "Uncategorized Songs", file: "Unreleased Songs/Disco Baby - Share My Love.mp3", tags: "love romance giving", moods: ["Love", "Joy"] },
+    { title: "Always Be My Baby", project: "Uncategorized Songs", file: "Unreleased Songs/JamNation - Always Be My Baby.mp3", tags: "love devotion romance", moods: ["Love", "Joy"] },
+    { title: "Deadline", project: "Uncategorized Songs", file: "Unreleased Songs/The Swings - Deadline.mp3", tags: "pressure urgency work", moods: ["Ambition", "Dark & Edgy"] },
+    { title: "Mystery", project: "Uncategorized Songs", file: "Unreleased Songs/The Swings - Mystery.mp3", tags: "intrigue unknown suspense", moods: ["Dark & Edgy", "Reflective"] },
+    { title: "Make You Love Me", project: "Uncategorized Songs", file: "Unreleased Songs/Ty and Cal - Make You Love Me.mp3", tags: "love desire persuasion", moods: ["Love", "Confidence"] },
+    { title: "Never Get You", project: "Uncategorized Songs", file: "Unreleased Songs/Ty and Cal - Never Get You.mp3", tags: "longing rejection heartbreak love", moods: ["Heartbreak", "Love"] },
+    { title: "Color Blind", project: "Uncategorized Songs", file: "Unreleased Songs/Tyler Forrest - Color Blind.mp3", tags: "love unity perception", moods: ["Love", "Reflective"] },
+    { title: "Damn Good Day", project: "Uncategorized Songs", file: "Unreleased Songs/Tyler Forrest - Damn Good Day (2).mp3", tags: "joy gratitude positivity", moods: ["Joy", "Chill"] },
+    { title: "Fight For Your Freedom", project: "Uncategorized Songs", file: "Unreleased Songs/Tyler Forrest - Fight For Your Freedom.mp3", tags: "freedom struggle empowerment", moods: ["Freedom", "Ambition"] },
+    { title: "Here I Am Again", project: "Uncategorized Songs", file: "Unreleased Songs/Tyler Forrest - Here I Am Again.mp3", tags: "reflection return struggle", moods: ["Reflective", "Nostalgia"] },
+    { title: "Intoxicated Confessions", project: "Uncategorized Songs", file: "Unreleased Songs/Tyler Forrest - Intoxicated Confessions.mp3", tags: "vulnerability love night", moods: ["Love", "Reflective"] },
+    { title: "Love Is In The Air", project: "Uncategorized Songs", file: "Unreleased Songs/Tyler Forrest - Love Is In The Air.mp3", tags: "love romance joy", moods: ["Love", "Joy"] },
+    { title: "Merry Kissmas", project: "Uncategorized Songs", file: "Unreleased Songs/Tyler Forrest - Merry Kissmas.mp3", tags: "holiday love celebration christmas", moods: ["Joy", "Love"] },
+    { title: "Never Loved Me", project: "Uncategorized Songs", file: "Unreleased Songs/Tyler Forrest - Never Loved Me.mp3", tags: "heartbreak betrayal love", moods: ["Heartbreak", "Love"] },
+    { title: "Reach For The Stars", project: "Uncategorized Songs", file: "Unreleased Songs/Tyler Forrest - Reach For The Stars.mp3", tags: "ambition dreams hope", moods: ["Ambition", "Joy"] },
+    { title: "So Into You", project: "Uncategorized Songs", file: "Unreleased Songs/Tyler Forrest - So Into You.mp3", tags: "love desire romance", moods: ["Love", "Joy"] },
+    { title: "Summertime", project: "Uncategorized Songs", file: "Unreleased Songs/Tyler Forrest - Summertime.mp3", tags: "summer nostalgia joy", moods: ["Joy", "Nostalgia"] },
+    { title: "Super Me", project: "Uncategorized Songs", file: "Unreleased Songs/Tyler Forrest - Super Me.mp3", tags: "confidence empowerment identity", moods: ["Confidence", "Ambition"] },
+    { title: "The Way To Your Heart", project: "Uncategorized Songs", file: "Unreleased Songs/Tyler Forrest - The Way To Your Heart.mp3", tags: "love romance devotion", moods: ["Love", "Joy"] },
+    { title: "Never See Me Cry", project: "Uncategorized Songs", file: "Unreleased Songs/never see me cry.wav", tags: "gritty southern vulnerability hidden emotion", moods: ["Dark & Edgy", "Heartbreak", "Reflective"] },
   ];
 
+  function projectRecord(name){
+    for (var i = 0; i < PROJECTS.length; i++) if (PROJECTS[i].name === name) return PROJECTS[i];
+    return null;
+  }
   function projectGenre(name){
-    for (var i = 0; i < PROJECTS.length; i++) if (PROJECTS[i].name === name) return PROJECTS[i].genre;
-    return "Uncategorized";
+    var project = projectRecord(name);
+    return project ? project.genre : "Uncategorized";
+  }
+  function trackArtist(t){
+    if (t.artist) return t.artist;
+    var project = projectRecord(t.project);
+    return (project && project.artist) ? project.artist : "";
+  }
+  function trackMoods(t){
+    if (!t.moods || !t.moods.length) return [];
+    return t.moods.filter(function(m){ return m; });
   }
   var GENRE_EMOJI = {
     "Country-Crossover": "🤠",
@@ -436,7 +456,7 @@
     var filtered = TRACKS.filter(function(t){
       var okP = pf === 'all' || t.project === pf;
       var okG = gf === 'all' || projectGenre(t.project) === gf;
-      var okM = mf === 'all' || (t.moods && t.moods.indexOf(mf) !== -1);
+      var okM = mf === 'all' || trackMoods(t).indexOf(mf) !== -1;
       return okP && okG && okM;
     });
 
@@ -444,8 +464,8 @@
 
     if (!filtered.length) {
       listEl.innerHTML = '<div class="empty-state">' + (TRACKS.length
-        ? 'Nothing matches that filter yet &mdash; try clearing it.'
-        : 'Tracks are being added to the catalog now &mdash; check back soon, or reach out for early access.') + '</div>';
+        ? 'Nothing matches that filter yet. Try clearing it.'
+        : 'Tracks are being added to the catalog now. Check back soon, or reach out for early access.') + '</div>';
       return;
     }
 
@@ -467,8 +487,9 @@
         '<div class="group-tracks">';
       group.forEach(function(t, i){
         var num = (i + 1) < 10 ? '0' + (i + 1) : (i + 1);
-        var artistLine = t.artist ? '<div class="t-artist">' + esc(t.artist) + '</div>' : '';
-        var moodNames = (t.moods && t.moods.length) ? t.moods.filter(Boolean) : [];
+        var artistName = trackArtist(t);
+        var artistLine = artistName ? '<div class="t-artist">' + esc(artistName) + '</div>' : '';
+        var moodNames = trackMoods(t);
         var moodLine = '<div class="t-mood">' + (moodNames.length ? moodNames.map(function(m){ return moodEmoji(m) + ' ' + esc(m); }).join(' &middot; ') : '') + '</div>';
         html += '<div class="ftrack" data-title="' + esc(t.title) + '" data-genre="' + esc(p.genre) + '" data-src="' + trackSrc(t) + '">' +
           '<div class="track-head" data-toggle>' +
