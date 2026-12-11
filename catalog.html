@@ -204,7 +204,7 @@
   var PROJECTS = [
     { name: "Rowdy Hop - Stable to Stage", genre: "Country-Crossover", artist: "Rowdy Hop" },
     { name: "Rowdy Hop - Upcoming Songs", genre: "Country-Crossover", artist: "Rowdy Hop" },
-    { name: "Champions", genre: "Olympics Mixtape" },
+    { name: "Champions", label: "Olympics Mixtape" },
     { name: "Southern Heart", genre: "Southern Rock / Pop" },
     { name: "Saturn Dash", genre: "Sexy Space Pop R&B" },
     { name: "Damn We Dope", genre: "Hip-Hop / Experimental" },
@@ -398,7 +398,10 @@
   }
   function projectGenre(name){
     var project = projectRecord(name);
-    return project ? project.genre : "Uncategorized";
+    return (project && project.genre) ? project.genre : "";
+  }
+  function projectBadge(p){
+    return (p && (p.label || p.genre)) || "";
   }
   function trackArtist(t){
     if (t.artist) return t.artist;
@@ -465,7 +468,7 @@
   projectSelect.innerHTML = projOpts;
 
   var seenGenres = [];
-  PROJECTS.forEach(function(p){ if (seenGenres.indexOf(p.genre) === -1) seenGenres.push(p.genre); });
+  PROJECTS.forEach(function(p){ if (p.genre && seenGenres.indexOf(p.genre) === -1) seenGenres.push(p.genre); });
   var genreOpts = '<option value="all">All Genres</option>';
   seenGenres.forEach(function(g){ genreOpts += '<option value="' + esc(g) + '">' + esc(g) + '</option>'; });
   genreSelect.innerHTML = genreOpts;
@@ -505,7 +508,7 @@
       html += '<div class="project-group' + (isOpen ? ' open' : '') + '" data-project="' + esc(p.name) + '">' +
         '<div class="project-group-head" data-group-toggle>' +
           '<h2>' + esc(p.name) + '</h2>' +
-          '<span class="pg-genre">' + genreEmoji(p.genre) + ' ' + esc(p.genre) + '</span>' +
+          '<span class="pg-genre">' + genreEmoji(projectBadge(p)) + ' ' + esc(projectBadge(p)) + '</span>' +
           '<span class="pg-count">' + group.length + (group.length === 1 ? ' track' : ' tracks') + '</span>' +
           '<span class="pg-arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></span>' +
         '</div>' +
@@ -516,7 +519,7 @@
         var artistLine = artistName ? '<div class="t-artist">' + esc(artistName) + '</div>' : '';
         var moodNames = trackMoods(t);
         var moodLine = '<div class="t-mood">' + (moodNames.length ? moodNames.map(function(m){ return moodEmoji(m) + ' ' + esc(m); }).join(' &middot; ') : '') + '</div>';
-        html += '<div class="ftrack" data-title="' + esc(t.title) + '" data-genre="' + esc(p.genre) + '" data-src="' + trackSrc(t) + '">' +
+        html += '<div class="ftrack" data-title="' + esc(t.title) + '" data-genre="' + esc(projectBadge(p)) + '" data-src="' + trackSrc(t) + '">' +
           '<div class="track-head" data-toggle>' +
             '<span class="num">' + num + '</span>' +
             '<div><h3>' + esc(t.title) + '</h3>' + artistLine + '</div>' +
