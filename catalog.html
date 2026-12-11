@@ -202,15 +202,13 @@
   // Projects = the folders in the bucket, each tagged with its genre.
   var PROJECTS = [
     { name: "Rowdy Hop",      genre: "Country-Crossover" },
-    { name: "Damn We Dope",   genre: "Hip-Hop / Experimental" },
+    { name: "Southern Heart", genre: "Southern Rock / Pop" },
     { name: "Saturn Dash",    genre: "Sexy Space Pop R&B" },
+    { name: "Damn We Dope",   genre: "Hip-Hop / Experimental" },
     { name: "The Dirty South",genre: "Southern Soul & Rock" },
-    { name: "Tyler Forrest",  genre: "Southern Rock / Pop" },
     { name: "Say Don't Play", genre: "Pop / Rock" },
     { name: "The Scared Crows", genre: "Rock" },
-    { name: "Southern Heart", genre: "Southern Rock / Pop" },
-    { name: "Ear Bleed",      genre: "Electronic / Experimental" },
-    { name: "Instrumentals",  genre: "Underscores & Beats" },
+    { name: "Tyler Forrest",  genre: "Southern Rock / Pop" },
     { name: "Unreleased Songs", genre: "Uncategorized" }
   ];
 
@@ -241,6 +239,11 @@
     { title: "Fell in Love at the Festival", project: "Rowdy Hop", file: "Rowdy Hop/fell in love at the festival.mp3", tags: "love romance festival summer", moods: ["Love", "Joy", "Nostalgia"] },
     { title: "Rowdy Syndrome", project: "Rowdy Hop", file: "Rowdy Hop/rowdy syndrome.wav", tags: "party wild energy", moods: ["Party", "Dark & Edgy"] },
     { title: "Take Action", project: "Rowdy Hop", file: "Rowdy Hop/take action.mp3", tags: "motivation empowerment call to action", moods: ["Ambition", "Confidence", "Party"] },
+    { title: "Frog Legs", project: "Rowdy Hop", file: "Rowdy Hop/Frog Legs.mp3" },
+    { title: "Rowdy Girl", project: "Rowdy Hop", file: "Rowdy Hop/Rowdy Girl.mp3" },
+    { title: "Last Call", project: "Rowdy Hop", file: "Rowdy Hop/Last Call.mp3" },
+    { title: "Down Girl", project: "Rowdy Hop", file: "Rowdy Hop/Down Girl.mp3" },
+    { title: "Kiss You Right Now", project: "Rowdy Hop", file: "Rowdy Hop/Kiss You Right Now.mp3" },
     // Damn We Dope
     { title: "The Arrival", project: "Damn We Dope", file: "Damn We Dope/01-The Arrival.mp3", tags: "arrival beginning entrance", moods: ["Ambition", "Confidence"] },
     { title: "Up We Go", project: "Damn We Dope", file: "Damn We Dope/02-Up We Go.mp3", tags: "rise ambition motivation hustle", moods: ["Ambition", "Confidence", "Party"] },
@@ -333,35 +336,12 @@
     { title: "Kind of Guy", project: "Southern Heart", file: "Southern Heart/Kind of Guy.mp3", tags: "identity confidence attitude", moods: ["Confidence", "Love", "Reflective"] },
     { title: "Live It Up", project: "Southern Heart", file: "Southern Heart/Live It Up.mp3", tags: "party freedom joy", moods: ["Party", "Joy", "Ambition"] },
     { title: "Oh Yeah", project: "Southern Heart", file: "Southern Heart/Oh Yeah.mp3", tags: "joy confidence celebration", moods: ["Confidence", "Party", "Dark & Edgy"] },
-    // Ear Bleed
-    { title: "Acceleration", project: "Ear Bleed", file: "Ear Bleed/Acceleration.mp3", tags: "speed energy intensity electronic", moods: ["Party", "Ambition"] },
-    { title: "Dizzy Eyed", project: "Ear Bleed", file: "Ear Bleed/Dizzy Eyed.mp3", tags: "disorientation trippy chaos", moods: ["Dark & Edgy", "Party"] },
-    { title: "Eat Death", project: "Ear Bleed", file: "Ear Bleed/Eat Death.mp3", tags: "dark aggressive intense", moods: ["Dark & Edgy", "Confidence"] },
-    { title: "Nascent", project: "Ear Bleed", file: "Ear Bleed/Nascent.mp3", tags: "beginning emergence new", moods: ["Ambition", "Reflective"] },
-    { title: "Psyche Out", project: "Ear Bleed", file: "Ear Bleed/Psyche Out.mp3", tags: "mind trippy disorientation", moods: ["Dark & Edgy", "Party"] },
-    { title: "Speed", project: "Ear Bleed", file: "Ear Bleed/Speed.mp3", tags: "speed energy urgency", moods: ["Party", "Ambition"] },
-    { title: "The Moment", project: "Ear Bleed", file: "Ear Bleed/The Moment.mp3", tags: "reflection presence intensity", moods: ["Reflective", "Chill"] },
-    { title: "Watch This", project: "Ear Bleed", file: "Ear Bleed/Watch This.mp3", tags: "confidence hype showoff", moods: ["Confidence", "Party"] },
-    { title: "What", project: "Ear Bleed", file: "Ear Bleed/What.mp3", tags: "confusion chaos energy", moods: ["Dark & Edgy", "Party"] },
-    // Instrumentals
-    { title: "Money Drop 2", project: "Instrumentals", file: "Instrumentals/money drop 2.mp3", tags: "money hustle beat underscore", moods: ["Ambition", "Confidence"] },
-    { title: "Money Drop 3", project: "Instrumentals", file: "Instrumentals/money drop 3.mp3", tags: "money hustle beat underscore", moods: ["Ambition", "Confidence"] },
-    { title: "Money Drop 4", project: "Instrumentals", file: "Instrumentals/money drop 4.mp3", tags: "money hustle beat underscore", moods: ["Ambition", "Confidence"] },
-    { title: "Money Drop 5", project: "Instrumentals", file: "Instrumentals/money drop 5.wav", tags: "money hustle beat underscore", moods: ["Ambition", "Confidence"] },
-    { title: "Money Drop 6", project: "Instrumentals", file: "Instrumentals/money drop 6.mp3", tags: "money hustle beat underscore", moods: ["Ambition", "Confidence"] },
-    { title: "Money Drop 7", project: "Instrumentals", file: "Instrumentals/money drop 7.mp3", tags: "money hustle beat underscore", moods: ["Ambition", "Confidence"] },
-    { title: "Money Drop 8", project: "Instrumentals", file: "Instrumentals/money drop 8.mp3", tags: "money hustle beat underscore", moods: ["Ambition", "Confidence"] },
-    { title: "Money Drop 9", project: "Instrumentals", file: "Instrumentals/money drop 9.mp3", tags: "money hustle beat underscore", moods: ["Ambition", "Confidence"] },
-    { title: "Money Drop 10", project: "Instrumentals", file: "Instrumentals/money drop 10.mp3", tags: "money hustle beat underscore", moods: ["Ambition", "Confidence"] },
-    { title: "Money Drop 11", project: "Instrumentals", file: "Instrumentals/money drop 11.mp3", tags: "money hustle beat underscore", moods: ["Ambition", "Confidence"] },
     // Unreleased Songs
     { title: "Alive (Piano)", project: "Unreleased Songs", file: "Unreleased Songs/Auto Ty - Alive (Piano).mp3", tags: "reflection life emotion", moods: ["Reflective", "Chill"] },
     { title: "Alive", project: "Unreleased Songs", file: "Unreleased Songs/Auto Ty - Alive.mp3", tags: "life energy existence", moods: ["Joy", "Ambition"] },
     { title: "Anyone Like You", project: "Unreleased Songs", file: "Unreleased Songs/Auto Ty - Anyone Like You.mp3", tags: "love longing uniqueness", moods: ["Love", "Reflective"] },
     { title: "Share My Love", project: "Unreleased Songs", file: "Unreleased Songs/Disco Baby - Share My Love.mp3", tags: "love romance giving", moods: ["Love", "Joy"] },
     { title: "Always Be My Baby", project: "Unreleased Songs", file: "Unreleased Songs/JamNation - Always Be My Baby.mp3", tags: "love devotion romance", moods: ["Love", "Joy"] },
-    { title: "Faster", project: "Unreleased Songs", file: "Unreleased Songs/Sailboats - Faster.mp3", tags: "urgency speed freedom", moods: ["Freedom", "Ambition"] },
-    { title: "Soaring", project: "Unreleased Songs", file: "Unreleased Songs/Sailboats - Soaring.mp3", tags: "freedom flight joy", moods: ["Freedom", "Joy"] },
     { title: "Deadline", project: "Unreleased Songs", file: "Unreleased Songs/The Swings - Deadline.mp3", tags: "pressure urgency work", moods: ["Ambition", "Dark & Edgy"] },
     { title: "Mystery", project: "Unreleased Songs", file: "Unreleased Songs/The Swings - Mystery.mp3", tags: "intrigue unknown suspense", moods: ["Dark & Edgy", "Reflective"] },
     { title: "Make You Love Me", project: "Unreleased Songs", file: "Unreleased Songs/Ty and Cal - Make You Love Me.mp3", tags: "love desire persuasion", moods: ["Love", "Confidence"] },
@@ -488,7 +468,8 @@
       group.forEach(function(t, i){
         var num = (i + 1) < 10 ? '0' + (i + 1) : (i + 1);
         var artistLine = t.artist ? '<div class="t-artist">' + esc(t.artist) + '</div>' : '';
-        var moodLine = (t.moods && t.moods.length) ? '<div class="t-mood">' + t.moods.map(function(m){ return moodEmoji(m) + ' ' + esc(m); }).join(' &middot; ') + '</div>' : '';
+        var moodNames = (t.moods && t.moods.length) ? t.moods.filter(Boolean) : [];
+        var moodLine = '<div class="t-mood">' + (moodNames.length ? moodNames.map(function(m){ return moodEmoji(m) + ' ' + esc(m); }).join(' &middot; ') : '') + '</div>';
         html += '<div class="ftrack" data-title="' + esc(t.title) + '" data-genre="' + esc(p.genre) + '" data-src="' + trackSrc(t) + '">' +
           '<div class="track-head" data-toggle>' +
             '<span class="num">' + num + '</span>' +
